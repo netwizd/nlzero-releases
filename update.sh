@@ -361,8 +361,7 @@ def main(arguments=None):
                 subprocess.run([str(installer), "update"], check=True, start_new_session=True)
             finally:
                 INSTALLING = False
-            print("Component-архивы и подписанные манифесты для каталога/нод: " + release_page, flush=True)
-            print("Импортируйте их в разделе «Релизы» и запустите preflight; временные загрузки будут удалены.", flush=True)
+            print("Ядро обновлено. Пакеты нод можно автоматически подготовить в разделе «Релизы».", flush=True)
         return 0
     finally:
         if workspace is not None:
