@@ -346,7 +346,7 @@ def main(arguments=None):
         with update_locks() as locks:
             workspace = create_workspace()
             if shutil.disk_usage(workspace).free < max(2 << 30, sum(asset[1] for asset in assets.values()) * 3):
-                fail("Недостаточно места для обновления в /var/lib/nlzero (нужно не менее 2 GiB плюс место для checkpoint)")
+                fail("Недостаточно места для загрузки обновления в /var/lib/nlzero (нужно не менее 2 GiB; для больших пакетов больше)")
             for name, (url, size, limit) in assets.items():
                 print("Скачивание " + name, flush=True)
                 fetch(url, workspace / name, limit, size)
